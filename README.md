@@ -8,6 +8,9 @@ The project was built for the Cloud9 x JetBrains: Sky's The Limit Hackathon 2026
 
 ![Fifth Pick Fearless Draft console](./docs/evidence/video-frames/01-overview.png)
 
+Submission copy and the complete project story are in
+[SUBMISSION.md](./SUBMISSION.md).
+
 ## Why it exists
 
 Fearless Draft changes how a series is coached. A champion used in game one can alter every later draft, yet most coaching tools are optimized for a single game. Fifth Pick keeps the whole series visible: the active draft, the shared exhausted pool, the opponent's previous choices, and the immediate decision in one place.
