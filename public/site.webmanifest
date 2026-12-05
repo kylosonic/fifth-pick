@@ -1,0 +1,16 @@
+{
+  "name": "Fifth Pick",
+  "short_name": "Fifth Pick",
+  "description": "A Fearless Draft console for League of Legends coaches.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#edf1ed",
+  "theme_color": "#102b2d",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
