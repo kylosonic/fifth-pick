@@ -4,7 +4,9 @@ Fifth Pick is a browser-based Fearless Draft console for League of Legends coach
 
 The project was built for the Cloud9 x JetBrains: Sky's The Limit Hackathon 2026, League of Legends category.
 
-Live demo: `https://kylosonic.github.io/fifth-pick/`
+[Live demo](https://kylosonic.github.io/fifth-pick/) · [95-second demo video](./docs/evidence/fifth-pick-demo.mp4) · [Judge guide](./docs/JUDGE_GUIDE.md)
+
+![Fifth Pick Fearless Draft console](./docs/evidence/video-frames/01-overview.png)
 
 ## Why it exists
 

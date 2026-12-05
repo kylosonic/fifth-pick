@@ -8,11 +8,14 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "demo:capture": "node scripts/capture-demo.mjs",
+    "demo:video": "bash scripts/build-demo-video.sh"
   },
   "devDependencies": {
     "@fontsource/atkinson-hyperlegible": "^5.2.8",
     "@fontsource/barlow-condensed": "^5.2.8",
+    "playwright-core": "^1.65.2",
     "typescript": "^5.9.3",
     "vite": "^7.2.2",
     "vitest": "^4.0.14"
