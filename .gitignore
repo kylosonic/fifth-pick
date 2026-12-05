@@ -2,3 +2,5 @@ node_modules/
 dist/
 *.log
 .DS_Store
+.jetbrains-inspection/
+.jetbrains-inspection-final/

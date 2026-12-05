@@ -160,7 +160,7 @@ function renderSeriesRail(summary: ReturnType<typeof seriesSummary>): string {
                 <strong>${esc(gameWinnerLabel(index))}</strong>
                 <span>${game ? `${game.actions.length}/20 steps` : "Not started"}</span>
               </div>
-              <div class="game-progress" aria-label="Game ${index + 1} is ${progress}% drafted"><span style="width:${progress}%"></span></div>
+              <progress class="game-progress" max="20" value="${game?.actions.length ?? 0}" aria-label="Game ${index + 1} is ${progress}% drafted"></progress>
             </div>`;
         }).join("")}
       </div>
@@ -361,8 +361,12 @@ function renderGameResult(summary: ReturnType<typeof seriesSummary>): string {
       <h2>${game.winner ? `${sideLabel(game.winner)} takes game ${state.currentGame + 1}` : "Record the game result"}</h2>
       <p>${seriesFinished ? "The series has a winner. Export the record for review." : finalGame ? "This is the final possible game in the series." : "Choose a winner, then start the next Fearless draft."}</p>
       <div class="winner-actions" role="group" aria-label="Choose game winner">
-        <button type="button" class="winner-button blue" data-winner="blue" ${game.winner === "blue" ? 'aria-pressed="true"' : ""}>Blue wins</button>
-        <button type="button" class="winner-button red" data-winner="red" ${game.winner === "red" ? 'aria-pressed="true"' : ""}>Red wins</button>
+        ${game.winner === "blue"
+          ? '<button type="button" class="winner-button blue" data-winner="blue" aria-pressed="true">Blue wins</button>'
+          : '<button type="button" class="winner-button blue" data-winner="blue" aria-pressed="false">Blue wins</button>'}
+        ${game.winner === "red"
+          ? '<button type="button" class="winner-button red" data-winner="red" aria-pressed="true">Red wins</button>'
+          : '<button type="button" class="winner-button red" data-winner="red" aria-pressed="false">Red wins</button>'}
         ${game.winner ? `<button type="button" class="quiet-button" data-winner="">Clear result</button>` : ""}
       </div>
       ${!seriesFinished && !finalGame && game.winner ? `<button type="button" class="primary-button full-width" data-next-game>Start game ${state.currentGame + 2}</button>` : ""}

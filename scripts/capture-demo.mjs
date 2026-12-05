@@ -1,4 +1,5 @@
 import { mkdir } from "node:fs/promises";
+import process from "node:process";
 import { chromium } from "playwright-core";
 
 const baseUrl = process.env.FIFTH_PICK_URL ?? "https://kylosonic.github.io/fifth-pick/";
@@ -35,16 +36,16 @@ await screenshot(page, "03-search");
 const notes = page.locator("[data-coach-notes]");
 await notes.fill("Force the final rotation. Their support pool is thinner than their mid pool.");
 await notes.press("Tab");
-await notes.scrollIntoViewIfNeeded();
+await page.evaluate(() => document.documentElement.scrollTop = 420);
 await screenshot(page, "04-notes");
 
-await page.locator(".draft-board").scrollIntoViewIfNeeded();
+await page.evaluate(() => document.documentElement.scrollTop = 420);
 await screenshot(page, "05-compositions");
 
 const title = await desktop.newPage();
 await title.setViewportSize({ width: 1920, height: 1080 });
 await title.setContent(`
-  <!doctype html><html><head><style>
+  <!doctype html><html lang="en"><head><style>
     *{box-sizing:border-box}html,body{margin:0;background:#102b2d;color:#f8f7f2;font-family:Arial,sans-serif}
     body{width:1920px;height:1080px;display:grid;place-items:center;overflow:hidden}
     body:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px);background-size:64px 64px}
@@ -59,7 +60,7 @@ await screenshot(title, "00-title");
 const outro = await desktop.newPage();
 await outro.setViewportSize({ width: 1920, height: 1080 });
 await outro.setContent(`
-  <!doctype html><html><head><style>
+  <!doctype html><html lang="en"><head><style>
     *{box-sizing:border-box}html,body{margin:0;background:#102b2d;color:#f8f7f2;font-family:Arial,sans-serif}
     body{width:1920px;height:1080px;display:grid;place-items:center;position:relative;overflow:hidden}
     body:after{content:"20";position:absolute;right:-70px;bottom:-250px;font-size:760px;font-weight:900;color:rgba(211,169,56,.08);line-height:1}
@@ -78,7 +79,7 @@ const mobile = await browser.newContext({
 const mobilePage = await mobile.newPage();
 await mobilePage.goto(baseUrl, { waitUntil: "networkidle" });
 await screenshot(mobilePage, "07-mobile");
-await mobilePage.locator(".decision-panel").scrollIntoViewIfNeeded();
+await mobilePage.evaluate(() => window.scrollTo(0, document.body.scrollHeight));
 await screenshot(mobilePage, "08-mobile-decision");
 
 await browser.close();
